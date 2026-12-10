@@ -1,3 +1,44 @@
+/* ── ANIMATED FAVICON ── */
+(function() {
+  var canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+  var ctx = canvas.getContext('2d');
+  var favicon = document.getElementById('favicon');
+  var angle = 0;
+
+  function drawFavicon() {
+    ctx.clearRect(0, 0, 64, 64);
+
+    // Background circle
+    ctx.beginPath();
+    ctx.arc(32, 32, 30, 0, Math.PI * 2);
+    ctx.fillStyle = '#0b1221';
+    ctx.fill();
+
+    // Rotating cyan arc
+    ctx.beginPath();
+    ctx.arc(32, 32, 28, angle, angle + Math.PI * 1.2);
+    ctx.strokeStyle = '#0ea5e9';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // "JS" text
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('JS', 32, 33);
+
+    favicon.href = canvas.toDataURL('image/png');
+    angle += 0.04;
+    requestAnimationFrame(drawFavicon);
+  }
+
+  drawFavicon();
+})();
+
 /* ── HAMBURGER MENU ── */
 var hamburger = document.getElementById('hamburger');
 var navLinks = document.getElementById('nav-links');
