@@ -16,7 +16,7 @@ CS student at North Idaho College with two years of C++ and Python coursework, a
 - **Languages:** C++17, Python, TypeScript, JavaScript, x86-64 Assembly, CUDA, SQL
 - **ML / CV:** YOLOv11, OpenCV, ONNX Runtime, WebAssembly (Emscripten), INT8 quantization
 - **Web / Backend:** React, Fastify, Express.js, Node.js, REST APIs, Prisma ORM, PostgreSQL, MongoDB
-- **Cloud / DevOps:** Docker, AWS, GitHub Actions, Vercel, Railway
+- **Cloud / DevOps:** Docker, GitHub Actions, Vercel, Railway
 - **Tools:** SFML, NASM, Git
 
 ---

@@ -219,11 +219,7 @@ This was verified by reading actual source files. You can answer "where do you u
 ## ⚠️ Things to Be Careful About
 
 ### AWS
-**Status**: Listed on the README tech stack but **no active AWS code was found** in any project.
-**Options before class**:
-- Remove it from the README to stay honest
-- If you used AWS in your freelance work (2020-2024) you can say "I've used AWS for client deployments" — but be ready to give a specific example if asked
-- If you can't give a specific example, remove it
+**Status**: Removed from the site (`index.html`), `resume.html` and `resume.md` because no project uses AWS. `resume.pdf` still needs to be regenerated.
 
 ---
 
