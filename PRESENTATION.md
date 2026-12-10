@@ -19,6 +19,51 @@
 
 ---
 
+## Presentation Outline (~6 min)
+Cover the assignment first, then save the live demo for the end as a bonus.
+
+### 1. Intro (30 sec)
+- "This is my portfolio site. It's built with plain HTML, CSS and JavaScript and hosted on GitHub Pages."
+- Open the live site. Point at the spinning icon in the browser tab and say you'll explain how it works later.
+
+### 2. Assignment requirements (1 min)
+- **About me:** the Hero and About sections.
+- **Projects:** five project cards, each with a description, a screenshot where there is one, and a GitHub link.
+- **Responsive:** make the browser window narrow while talking:
+  - At about 700px the project grid goes from 2 columns to 1.
+  - At 560px the nav links turn into a hamburger menu.
+- **Hosting:** a repo named `<username>.github.io` gets published automatically. No server or build step.
+
+### 3. How it's built (2 min)
+- **Separation of concerns:** `index.html` = structure, `styles.css` = appearance, `script.js` = behavior. The site was split into these three files partway through (see git history).
+- **CSS:**
+  - Colors are CSS variables in `:root`, so changing one value re-themes the whole site.
+  - Flexbox lays out the nav, Grid lays out the projects.
+  - `@media` queries handle the responsive layout.
+- **JavaScript.** Same pattern everywhere: listen for an event, then change the DOM or toggle a CSS class.
+  - **Hamburger:** a `click` listener toggles the `.open` class; CSS does the showing and hiding.
+  - **Animated favicon:** an off-page `<canvas>` is redrawn each frame with `requestAnimationFrame`, converted with `toDataURL()`, and set as the tab icon. Wrapped in an IIFE so its variables don't leak.
+  - **WarGames easter egg:** click `?`, type `help`, then `global thermonuclear war`. Input is looked up in a JavaScript object, which works like a hash map.
+
+### 4. Bonus: the live demo (2 min)
+Say up front that this goes beyond the assignment.
+- "Battleship-ML is a C++ game with an AI opponent. I compiled it to WebAssembly with Emscripten, so the same C++ code runs in your browser with no server."
+- The AI builds a probability heatmap of where your ships probably are. The desktop version can use the GPU through CUDA.
+- **Lazy loading:** the `<iframe>` isn't created until someone clicks, so a normal visit doesn't download the whole game. This ties the bonus back to the assignment's JavaScript.
+- Click **Load Live Demo** and let the heatmap run for a few seconds.
+
+### 5. What I learned (30 sec)
+- Listed Wild West Shootout as x86 Assembly by mistake; it's actually LC-3, so I fixed it everywhere.
+- Removed a skill (AWS) that no project actually uses, because the portfolio should only claim what I can show.
+- Loading the demo straight away made the page heavy, so I switched to lazy loading.
+
+### Tips
+- **Backup plan:** if the Wi-Fi or demo fails, the screenshot is already on the card. Say "here's what it looks like" and move on.
+- **Rehearse the resize:** dragging the window narrow is the quickest proof the site is responsive.
+- **Short on time:** cut section 3 down to the JavaScript part.
+
+---
+
 ## How the Site is Built — Explain This Clearly
 
 ### Three-File Structure
@@ -219,7 +264,7 @@ This was verified by reading actual source files. You can answer "where do you u
 ## ⚠️ Things to Be Careful About
 
 ### AWS
-**Status**: Removed from the site (`index.html`), `resume.html` and `resume.md` because no project uses AWS. `resume.pdf` still needs to be regenerated.
+**Status**: Removed from the site (`index.html`), `resume.html` and `resume.md` because no project uses AWS. `resume.pdf` still lists AWS (left as is on purpose).
 
 ---
 
@@ -251,17 +296,6 @@ This was verified by reading actual source files. You can answer "where do you u
 - Rebuilt a non-functional codebase into a working product — good story about debugging and architectural recovery
 - Role-based access control: Admin / Editor / Viewer
 - Full audit logging of all actions
-
----
-
-## Demo Order Suggestion (for class)
-1. Open `johnscarrow.github.io` — point out the animated favicon in the tab
-2. Resize the browser narrow to show the hamburger menu
-3. Scroll through sections — About, then Projects
-4. Click "Load Live Demo" on Battleship-ML — show the heatmap
-5. Show the two game screenshots
-6. Click the `?` button — demo the WarGames Easter egg (type `joshua` or `list games`)
-7. Explain the 3-file structure (HTML/CSS/JS) if the assignment asks for it
 
 ---
 
