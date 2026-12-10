@@ -1,3 +1,22 @@
+/* ── HAMBURGER MENU ── */
+var hamburger = document.getElementById('hamburger');
+var navLinks = document.getElementById('nav-links');
+
+hamburger.addEventListener('click', function() {
+  var isOpen = navLinks.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+});
+
+// Close menu when a nav link is clicked
+navLinks.querySelectorAll('a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+  });
+});
+
 /* ── DEMO LAZY LOAD ── */
 function loadDemo() {
   var preview = document.getElementById('demo-preview');
